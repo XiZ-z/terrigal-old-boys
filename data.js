@@ -515,6 +515,40 @@ function computeFinalsState(){
   return state;
 }
 
+// ---------- Past winners ----------
+const CURRENT_SEASON = "2026 Season 2";
+
+// The permanent record of Grand Final winners, newest first. When a season
+// ends, add its entry here BEFORE TEAMS and FINALS_RESULTS are reset.
+// Only season and players are required:
+//   { season: "2026 Season 2", team: 1, captain: "Name",
+//     players: ["Name", "Name", "Name", "Name"],
+//     runnerUp: "Team 2 (Name)", score: "8.5–3.5" },
+const PAST_WINNERS = [
+];
+
+// PAST_WINNERS, plus this season's champions as soon as the Grand Final
+// result is in (until their permanent entry is added above).
+function getHonourRoll(){
+  const roll = PAST_WINNERS.slice();
+  if(roll.some(w => w.season === CURRENT_SEASON)) return roll;
+  const final = computeFinalsState().final;
+  if(!final || !final.winner) return roll;
+  const team = final.winner;
+  const aWon = team === final.teamA;
+  const pts = matchPoints(final.result);
+  const won = aWon ? pts.totalA : pts.totalB, lost = aWon ? pts.totalB : pts.totalA;
+  roll.unshift({
+    season: CURRENT_SEASON,
+    team,
+    captain: teamCaptain(team),
+    players: TEAMS[team].map(p => p.name),
+    runnerUp: teamLabel(aWon ? final.teamB : final.teamA),
+    score: `${won}–${lost}${won === lost ? ', decided on a tie-break' : ''}`,
+  });
+  return roll;
+}
+
 // Lets Netlify Functions require() this exact file (round/slot logic etc.)
 // instead of duplicating it -- no effect in the browser, which has no
 // `module` global.
@@ -524,6 +558,7 @@ if (typeof module !== 'undefined') {
     BASE_ROUNDS, ALL_ROUNDS, DATES, RESERVE_DATES, WET_ROUNDS, FINALS_DATES,
     FINALS_WET_WEEKS, FINALS_STAGE_ORDER, getFinalsDates,
     RESULTS, FINALS_RESULTS,
+    CURRENT_SEASON, PAST_WINNERS, getHonourRoll,
     displayCourt, slotForCourt, matchPoints,
     headToHeadStats, headToHeadCompare, computeLadder,
     getAllPlayedMatches, computeSeasonRecords,

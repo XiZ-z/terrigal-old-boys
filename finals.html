@@ -82,6 +82,12 @@
     </div>
   </div>
   <p class="bracket-wildcard">* Best-placed loser: whichever of the three Elimination losers finished highest on the round-robin ladder — not tied to a specific game.</p>
+
+  <section class="honour">
+    <div class="section-title">Past winners</div>
+    <p class="section-sub">Grand Final champions, newest first.</p>
+    <div class="honour-list" id="honour-list"></div>
+  </section>
 </main>
 
 <div id="footer-placeholder"></div>
@@ -187,6 +193,34 @@
       </div>`;
   }
 
+  // "Past winners": one card per season from getHonourRoll() in data.js, with
+  // a placeholder for the current season until its Grand Final is decided.
+  function renderHonourRoll(){
+    const roll = getHonourRoll();
+    const trophy = TROPHY_SVG.replace('class="champion-trophy"', 'class="honour-trophy"');
+    const cards = roll.map(w => {
+      const players = w.players.map(n => `<span class="name-chip">${n}${n === w.captain ? ' <span class="captain-badge">C</span>' : ''}</span>`).join('');
+      const result = w.runnerUp ? `<div class="honour-result">Beat ${w.runnerUp}${w.score ? `, ${w.score}` : ''}</div>` : '';
+      return `<div class="honour-card">
+        ${trophy}
+        <div class="honour-info">
+          <div class="honour-season">${w.season}${w.team ? ` &middot; Team ${w.team}` : ''}</div>
+          <div class="name-chips">${players}</div>
+          ${result}
+        </div>
+      </div>`;
+    });
+    if(!roll.some(w => w.season === CURRENT_SEASON)){
+      cards.unshift(`<div class="honour-card honour-card--pending">
+        <div class="honour-info">
+          <div class="honour-season">${CURRENT_SEASON}</div>
+          <div class="honour-result">To be decided at the Grand Final, ${shortDate(getFinalsDates().grandFinal.date)}.</div>
+        </div>
+      </div>`);
+    }
+    document.getElementById('honour-list').innerHTML = cards.join('');
+  }
+
   // Wed-DD-Mon to match this page's compact header style (fixtures.html
   // shows the full "DD Mon YYYY" elsewhere; no year needed up here).
   function shortDate(dateStr){
@@ -282,6 +316,7 @@
     Object.keys(SLOT_META).forEach(slot => renderSlot(slot, state));
     document.querySelector('.bmatch--final .lbl').innerHTML = `${TROPHY_SVG.replace('class="champion-trophy"', 'class="lbl-trophy"')}Grand Final`;
     renderChampionBanner(state);
+    renderHonourRoll();
   }
 
   // Semi/Final columns have shorter headers than Elimination's (no note

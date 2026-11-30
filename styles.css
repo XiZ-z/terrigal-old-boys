@@ -374,7 +374,7 @@ body[data-page="ladder"] tbody td{vertical-align:top;}
 .team-card .name{font-family:'Bebas Neue'; font-size:22px; color:var(--court-dark); margin-bottom:8px;}
 .team-card .players{font-size:12.5px; color:var(--ink-soft); margin-top:10px;}
 .team-card .player{line-height:1.9;}
-.team-card .captain-badge{
+.team-card .captain-badge, .honour-card .captain-badge{
   display:inline-block; width:14px; height:14px; line-height:14px;
   border-radius:50%; background:var(--clay); color:var(--white);
   font-size:9px; font-weight:700; text-align:center; vertical-align:middle;
@@ -505,6 +505,22 @@ body[data-page="ladder"] tbody td{vertical-align:top;}
 .champion-banner .champion-label{font-size:12px;}
 .bracket-line{fill:none; stroke:var(--paper-line); stroke-width:2;}
 .bracket-line--final{stroke:var(--ball-dark);}
+
+/* ---------- Past winners ---------- */
+.honour{margin-top:34px;}
+.honour-list{display:flex; flex-direction:column; gap:12px; max-width:620px;}
+.honour-card{
+  display:flex; align-items:flex-start; gap:16px;
+  background:var(--white); border:1.5px solid var(--paper-line);
+  border-radius:var(--radius); padding:16px 18px;
+}
+.honour-card--pending{border-style:dashed;}
+.honour-trophy{width:40px; height:40px; flex:0 0 auto;}
+.honour-info{display:flex; flex-direction:column; gap:9px; min-width:0;}
+.honour-info .name-chips{margin:0;}
+.honour-info .name-chip{background:var(--paper);}
+.honour-season{font-family:'Bebas Neue'; font-size:19px; letter-spacing:0.02em; color:var(--court);}
+.honour-result{font-size:12.5px; color:var(--ink-soft);}
 
 @media (max-width:700px){
   .bracket-scroll{overflow-x:visible; margin:0; padding:0;}
