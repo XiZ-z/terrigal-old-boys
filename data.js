@@ -460,6 +460,7 @@ const FINALS_RESULTS = {
   game3: { setsA: 3, setsB: 5, gamesA: 29, gamesB: 35, winner: 'B' },
   semi2: { setsA: 3.5, setsB: 4.5, gamesA: 29, gamesB: 35, winner: 'B' },
   semi1: { setsA: 4.5, setsB: 3.5, gamesA: 32, gamesB: 32, winner: 'A' },
+  final: { setsA: 7, setsB: 1, gamesA: 45, gamesB: 19, winner: 'A' },
 };
 
 // Resolves each bracket slot's actual teams (from ladder seeding and prior
