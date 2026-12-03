@@ -201,7 +201,11 @@
     const cards = roll.map(w => {
       const players = w.players.map(n => `<span class="name-chip">${n}${n === w.captain ? ' <span class="captain-badge">C</span>' : ''}</span>`).join('');
       const result = w.runnerUp ? `<div class="honour-result">Beat ${w.runnerUp}${w.score ? `, ${w.score}` : ''}</div>` : '';
+      const photo = WINNER_PHOTOS[w.season]
+        ? `<img class="honour-photo" src="${WINNER_PHOTOS[w.season]}" alt="${w.season} champions with the trophy" loading="lazy">`
+        : '';
       return `<div class="honour-card">
+        ${photo}
         ${trophy}
         <div class="honour-info">
           <div class="honour-season">${w.season}${w.team ? ` &middot; Team ${w.team}` : ''}</div>

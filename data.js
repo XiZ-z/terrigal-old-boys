@@ -528,6 +528,11 @@ const CURRENT_SEASON = "2026 Season 2";
 const PAST_WINNERS = [
 ];
 
+// Winners' photos, keyed by season label (same text as above). Files live in img/.
+const WINNER_PHOTOS = {
+  "2026 Season 2": "img/winners-2026-season-2.webp",
+};
+
 // PAST_WINNERS, plus this season's champions as soon as the Grand Final
 // result is in (until their permanent entry is added above).
 function getHonourRoll(){
@@ -559,7 +564,7 @@ if (typeof module !== 'undefined') {
     BASE_ROUNDS, ALL_ROUNDS, DATES, RESERVE_DATES, WET_ROUNDS, FINALS_DATES,
     FINALS_WET_WEEKS, FINALS_STAGE_ORDER, getFinalsDates,
     RESULTS, FINALS_RESULTS,
-    CURRENT_SEASON, PAST_WINNERS, getHonourRoll,
+    CURRENT_SEASON, PAST_WINNERS, WINNER_PHOTOS, getHonourRoll,
     displayCourt, slotForCourt, matchPoints,
     headToHeadStats, headToHeadCompare, computeLadder,
     getAllPlayedMatches, computeSeasonRecords,
