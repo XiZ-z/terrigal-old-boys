@@ -163,7 +163,12 @@
     scorecard.dataset.eyebrow = 'CHAMPION';
     document.getElementById('next-round-title').textContent = 'Season complete';
     document.getElementById('next-round-date').textContent = '2026 Season 2';
+    const photoSrc = WINNER_PHOTOS[CURRENT_SEASON];
+    const photo = photoSrc
+      ? `<a href="finals.html"><img class="champion-photo" src="${photoSrc}" alt="2026 Season 2 champions with the trophy"></a>`
+      : '';
     document.getElementById('home-next-matches').innerHTML = `
+      ${photo}
       <div class="champion-row">
         ${TROPHY_SVG}
         <div class="champion-text">
